@@ -2,6 +2,7 @@ import React from 'react';
 import { ProjectItem } from '../types/project';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useAudio } from '../hooks/useAudio';
+import { resolveAssetUrl } from '../utils/assetUrl';
 import { ArrowUpRight, Layers } from 'lucide-react';
 import './ProjectCard.css';
 
@@ -57,7 +58,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       <div className="card-media-wrap">
         <div className="card-image-aspect">
           <img
-            src={project.coverImage}
+            src={resolveAssetUrl(project.coverImage)}
             alt={title}
             loading="lazy"
             className="card-cover-image"

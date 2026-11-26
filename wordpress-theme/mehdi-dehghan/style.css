@@ -1,0 +1,24 @@
+/*
+Theme Name: Mehdi Dehghan — Experimental Digital Portfolio
+Theme URI: https://github.com/mahdi-dehghan/portfolio
+Author: Mehdi Dehghan
+Author URI: https://mahdi-dehghan.github.io/portfolio/
+Description: Award-winning experimental personal portfolio and creative lab theme for Mehdi Dehghan (Designer & Creative Developer). Built with React 19, TypeScript, and Vite. Features bilingual (English/Persian) RTL/LTR architecture, kinetic physics playground canvas, adaptive dark/light visual identity, and contact form handling.
+Version: 1.0.0
+Requires at least: 5.8
+Tested up to: 6.7
+Requires PHP: 7.4
+License: MIT
+License URI: https://opensource.org/licenses/MIT
+Text Domain: mehdi-dehghan
+Tags: portfolio, dark-mode, rtl-language-support, translation-ready, grid-layout, custom-background
+*/
+
+/* 
+ * Styles are dynamically enqueued from /assets/index-*.css via functions.php.
+ * Custom global overrides may be added below.
+ */
+
+#root {
+  min-height: 100vh;
+}

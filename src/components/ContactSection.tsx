@@ -34,10 +34,42 @@ export const ContactSection: React.FC = () => {
     setTimeout(() => setCopied(false), 2400);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     playClick();
     if (!formData.name || !formData.email || !formData.message) return;
+
+    // Check if WordPress AJAX endpoint is available
+    const wpConfig = (window as unknown as {
+      __WP_PORTFOLIO_CONFIG__?: { ajaxUrl: string; nonce: string };
+    }).__WP_PORTFOLIO_CONFIG__;
+
+    if (wpConfig && wpConfig.ajaxUrl) {
+      try {
+        const bodyData = new URLSearchParams({
+          action: 'portfolio_contact',
+          nonce: wpConfig.nonce || '',
+          name: formData.name,
+          email: formData.email,
+          service: formData.service,
+          message: formData.message,
+        });
+
+        const res = await fetch(wpConfig.ajaxUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: bodyData.toString(),
+        });
+
+        const json = await res.json();
+        if (json && json.success) {
+          setSubmitted(true);
+          return;
+        }
+      } catch {
+        // Fallback to mailto if AJAX fails
+      }
+    }
 
     // Build subject and body for a seamless mailto launch
     const subject = encodeURIComponent(

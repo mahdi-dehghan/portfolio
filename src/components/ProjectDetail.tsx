@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ProjectItem } from '../types/project';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useAudio } from '../hooks/useAudio';
+import { resolveAssetUrl } from '../utils/assetUrl';
 import {
   ArrowLeft,
   ArrowRight,
@@ -136,16 +137,16 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
         <div className="detail-cover-showcase">
           <div className="detail-cover-aspect">
             <img
-              src={project.coverImage}
+              src={resolveAssetUrl(project.coverImage)}
               alt={title}
               className="detail-cover-img"
-              onClick={() => setActiveImage(project.coverImage)}
+              onClick={() => setActiveImage(resolveAssetUrl(project.coverImage))}
             />
           </div>
           <button
             type="button"
             className="zoom-hint-btn mono"
-            onClick={() => setActiveImage(project.coverImage)}
+            onClick={() => setActiveImage(resolveAssetUrl(project.coverImage))}
           >
             <Maximize2 size={14} />
             <span>Expand Image View</span>
@@ -237,10 +238,10 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
                 >
                   <div
                     className="gallery-img-wrap"
-                    onClick={() => setActiveImage(item.url)}
+                    onClick={() => setActiveImage(resolveAssetUrl(item.url))}
                   >
                     <img
-                      src={item.url}
+                      src={resolveAssetUrl(item.url)}
                       alt={language === 'fa' ? item.captionFa : item.caption}
                       loading="lazy"
                     />
